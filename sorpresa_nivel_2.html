@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego del Ahorcado - Sorpresa</title>
+    <style>
+      body {
+        background-color: #ff0000; /* Fondo rojo solicitado */
+        color: white;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        font-size: 2rem;
+      }
+
+      #word-display {
+        font-size: 2.5rem;
+        letter-spacing: 8px;
+        margin-bottom: 30px;
+        min-height: 60px;
+        font-weight: bold;
+      }
+
+      #keyboard {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        max-width: 500px;
+        width: 90%;
+      }
+
+      .key {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+        background-color: white;
+        color: #ff0000;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition:
+          transform 0.1s,
+          background-color 0.2s;
+      }
+
+      .key:disabled {
+        background-color: #cc0000;
+        color: #ffffff66;
+        cursor: not-allowed;
+        transform: scale(0.9);
+      }
+
+      .key:active {
+        transform: scale(0.8);
+      }
+
+      #message {
+        margin-top: 30px;
+        font-size: 1.8rem;
+        font-weight: bold;
+        height: 40px;
+      }
+
+      .lives {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+      }
+      #reset-btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        background-color: white;
+        color: #ff0000;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        display: none; /* Oculto hasta que se pierde o gana */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      #reset-btn:hover {
+        background-color: #f0f0f0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>¿Puedes adivinar la frase?</h1>
+    <div class="lives">Vidas restantes: <span id="lives-count">6</span> ❤️</div>
+    <div id="word-display"></div>
+    <div id="keyboard"></div>
+    <div id="message"></div>
+    <button id="reset-btn" onclick="initGame()">Reintentar</button>
+
+    <script>
+      const phrase = "FELIZ DIA MAMA";
+      let guessedLetters = [];
+      let lives = 6;
+
+      const wordDisplay = document.getElementById("word-display");
+      const keyboard = document.getElementById("keyboard");
+      const message = document.getElementById("message");
+      const livesCount = document.getElementById("lives-count");
+      const resetBtn = document.getElementById("reset-btn");
+
+      function initGame() {
+        // Reiniciar estado del juego
+        lives = 6;
+        guessedLetters = [];
+        livesCount.textContent = lives;
+        message.textContent = "";
+        resetBtn.style.display = "none";
+        keyboard.innerHTML = "";
+
+        const alphabet = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+        alphabet.split("").forEach((letter) => {
+          const btn = document.createElement("button");
+          btn.textContent = letter;
+          btn.classList.add("key");
+          btn.onclick = () => makeGuess(letter, btn);
+          keyboard.appendChild(btn);
+        });
+        updateDisplay();
+      }
+
+      function updateDisplay() {
+        let currentStatus = "";
+        let won = true;
+        for (let char of phrase) {
+          if (char === " ") {
+            currentStatus += "\u00A0\u00A0";
+          } else if (guessedLetters.includes(char)) {
+            currentStatus += char;
+          } else {
+            currentStatus += "_";
+            won = false;
+          }
+        }
+        wordDisplay.textContent = currentStatus;
+        if (won) {
+          message.textContent = "¡Felicidades! 🎉 ¡Te espera una sorpresa!";
+          disableKeyboard();
+          setTimeout(() => {
+            window.location.href = "https://giovanymevi.github.io/regalomama/";
+          }, 2500);
+        }
+      }
+
+      function makeGuess(letter, button) {
+        button.disabled = true;
+        if (phrase.includes(letter)) {
+          guessedLetters.push(letter);
+          updateDisplay();
+        } else {
+          lives--;
+          livesCount.textContent = lives;
+          if (lives === 0) {
+            message.textContent = "¡Casi! Inténtalo de nuevo 🌹";
+            disableKeyboard();
+            wordDisplay.textContent = phrase; // Revelar palabra
+            resetBtn.style.display = "block"; // Mostrar botón para volver a comenzar
+          }
+        }
+      }
+
+      function disableKeyboard() {
+        document
+          .querySelectorAll(".key")
+          .forEach((btn) => (btn.disabled = true));
+      }
+
+      initGame();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regalo Sorpresa</title>
+    <style>
+      body {
+        /* Se establece la imagen como fondo de pantalla */
+        background-image: url("/src/Copilot_20260509_192517.png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .btn-sorpresa {
+        padding: 20px 40px;
+        font-size: 1.5rem;
+        background-color: #ff4d6d;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s;
+      }
+
+      .btn-sorpresa:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Botón para trasladarse a otra página -->
+    <button
+      class="btn-sorpresa"
+      onclick="window.location.href = 'sorpresa_nivel_2.html'"
+    >
+      presiona
+    </button>
+  </body>
+</html>
